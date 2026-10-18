@@ -17,7 +17,7 @@ return {
         "mfussenegger/nvim-dap",
         event = "BufEnter",
         dependencies = {
-            "nvim-telescope/telescope-dap.nvim"
+            -- "nvim-telescope/telescope-dap.nvim"
         },
         config = function()
             norekey("<A-b>", ":DapToggleBreakpoint<CR>", "Toggle breakpoint")
@@ -39,27 +39,27 @@ return {
             end
         end
     },
-    {
-        "jay-babu/mason-nvim-dap.nvim",
-        dependencies = {
-            "nvim-dap",
-            "williamboman/mason.nvim"
-        },
-        opts = function()
-            return {
-                ensure_installed = { "codelldb" },
-                automatic_installation = true,
-                handlers = {
-                    function(config)
-                        require("mason-nvim-dap").default_setup(config)
-                    end
-                },
-            }
-        end,
-        config = function(_, opts)
-            require("mason-nvim-dap").setup(opts)
-        end
-    },
+    -- {
+    --     "jay-babu/mason-nvim-dap.nvim",
+    --     dependencies = {
+    --         "nvim-dap",
+    --         "mason-org/mason.nvim"
+    --     },
+    --     opts = function()
+    --         return {
+    --             ensure_installed = { "codelldb" },
+    --             automatic_installation = true,
+    --             handlers = {
+    --                 function(config)
+    --                     require("mason-nvim-dap").default_setup(config)
+    --                 end
+    --             },
+    --         }
+    --     end,
+    --     config = function(_, opts)
+    --         require("mason-nvim-dap").setup(opts)
+    --     end
+    -- },
     {
         "rcarriga/nvim-dap-ui",
         dependencies = {

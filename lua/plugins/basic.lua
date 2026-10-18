@@ -35,24 +35,41 @@ return {
         end
     },
     -- explorer
+    -- {
+    --     "mikavilpas/yazi.nvim",
+    --     event = "VeryLazy",
+    --     keys = {
+    --         {
+    --             "<leader>e",
+    --             mode = { "n", "v" },
+    --             "<cmd>Yazi toggle<cr>",
+    --             desc = "Open yazi at the current file"
+    --         }
+    --     },
+    --     opts = {
+    --         open_for_directories = true,
+    --     },
+    --     init = function()
+    --         vim.g.loaded_netrw = 1
+    --         vim.g.loaded_netrwPlugin = 1
+    --     end,
+    -- },
     {
-        "mikavilpas/yazi.nvim",
-        event = "VeryLazy",
-        keys = {
-            {
-                "<leader>e",
-                mode = { "n", "v" },
-                "<cmd>Yazi toggle<cr>",
-                desc = "Open yazi at the current file"
-            }
-        },
-        opts = {
-            open_for_directories = true,
-        },
-        init = function()
+        "nvim-tree/nvim-tree.lua",
+        lazy = false,
+        opts = function()
+            return {}
+        end,
+        config = function(_, opts)
             vim.g.loaded_netrw = 1
             vim.g.loaded_netrwPlugin = 1
-        end,
+            require("nvim-tree").setup(opts)
+            local wk = require("which-key")
+            wk.add({
+                { "<leader>e", "<cmd>NvimTreeFocus<cr>",  desc = "Focus explorer" },
+                { "<leader>o", "<cmd>NvimTreeToggle<cr>", desc = "Toggle explorer" }
+            })
+        end
     },
     -- telescope
     {
@@ -67,7 +84,7 @@ return {
                 "nvim-telescope/telescope-fzf-native.nvim",
                 enabled = vim.fn.executable("cmake") == 1,
                 build =
-                "cmake -G Ninja -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -S. -Bbuild -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release"
+                "cmake -G Ninja -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++ -S. -B build -DCMAKE_CXX_FLAGS=-stdlib=libc++ -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release"
             },
             {
                 "nvim-telescope/telescope-dap.nvim"
@@ -177,7 +194,6 @@ return {
                 })
             end
 
-            local wk = require("which-key")
             wk.add({
                 { "<leader>f",  group = "Find" },
                 { "<leader>ff", "<cmd>Telescope fd<cr>",                        desc = "Find file" },
@@ -209,23 +225,6 @@ return {
             { "R",         mode = { "o", "x" }, function() require("flash").treesitter_search() end, desc = "Treesitter search" },
         }
     },
-    -- leap
-    -- {
-    --     "ggandor/leap.nvim",
-    --     lazy = false, -- Please Do Not Load This Plugin Lazily
-    --     dependencies = { "tpope/vim-repeat" },
-    --     config = function()
-    --         local wk = require("which-key")
-    --         wk.add({
-    --             mode = { "n", "x" },
-    --             { "s", "<Plug>(leap-forward)",  desc = "Leap forward" },
-    --             { "S", "<Plug>(leap-backward)", desc = "Leap backward" },
-    --         })
-    --
-    --         require("leap.user").set_repeat_keys("<C-j>", "<C-k>",
-    --             { relative_directions = false, modes = { "n", "x", "o" } })
-    --     end,
-    -- },
     -- auto pair
     {
         "windwp/nvim-autopairs",
@@ -235,10 +234,10 @@ return {
         end
     },
     -- rainbow delimiters
-    {
-        "HiPhish/rainbow-delimiters.nvim",
-        event = "BufEnter"
-    },
+    -- {
+    --     "HiPhish/rainbow-delimiters.nvim",
+    --     event = "BufEnter"
+    -- },
     -- airline
     {
         "vim-airline/vim-airline-themes",
@@ -318,21 +317,17 @@ return {
     --     tag = "master",
     -- },
     {
-        "smoka7/multicursors.nvim",
-        event = "VeryLazy",
-        dependencies = {
-            "nvimtools/hydra.nvim"
-        },
-        opts = {},
-        cmd = { "MCstart", "MCVisual", "MCclear", "MCpattern", "MCvisualPattern", "MCunderCursor" },
-        keys = {
-            {
-                mode = { "v", "n" },
-                "<leader>m",
-                "<cmd>MCstart<cr>",
-                desc = "Create a selection for selected text or word under the cursor"
-            }
-        }
+        "jake-stewart/multicursor.nvim",
+        config = function()
+            local mc = require("multicursor-nvim")
+            mc.setup()
+
+            -- local wk = require("which-key")
+            -- wk.add({
+            --     { "<leader>bd", "<cmd>bd<cr>", desc = "delete" }
+            -- })
+            local set = vim.keymap.set
+        end
     },
     -- enchanced indent
     {

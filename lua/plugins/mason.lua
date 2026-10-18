@@ -1,7 +1,7 @@
 return {
     --  LSP, Linter, Formatter管理器
     {
-        "williamboman/mason.nvim",
+        "mason-org/mason.nvim",
         -- event = "User BaseFile",
         -- event = "BufEnter",
         dependencies = { "zeioth/mason-extra-cmds" },
@@ -51,7 +51,7 @@ return {
         },
         config = function(_, opts)
             require("mason").setup(opts)
-            -- vim.cmd("MasonUpdate")
+            vim.cmd("MasonUpdate")
         end
     },
 }

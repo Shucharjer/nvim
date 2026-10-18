@@ -7,7 +7,7 @@ local update_config = {
 }
 
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-local is_first_startup = not vim.uv.fs_stat(lazypath)
+local is_first_startup = not (vim.uv or vim.loop).fs_stat(lazypath)
 
 --  从GitHub克隆lazy
 local function git_clone_lazy(lazypath)

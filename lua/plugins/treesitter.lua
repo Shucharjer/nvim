@@ -220,7 +220,7 @@ return {
                 { "<leader>la",  "<cmd>Lspsaga code_action<cr>",                desc = "Code action" },
                 { "<leader>lr",  "<cmd>Lspsaga rename<cr>",                     desc = "Rename the symbol",                  icon = "" },
                 { "<leader>lo",  "<cmd>Lspsaga outline<cr>",                    desc = "Show symbol outline",                icon = "" },
-                { "<leader>lf",  "<cmd>Lspsaga finder<cr>",                     desc = "Find",                               icon = "" },
+                { "<leader>lF",  "<cmd>Lspsaga finder<cr>",                     desc = "Find",                               icon = "" },
 
                 { "<leader>ls",  group = "Server" },
                 { "<leader>lss", "<cmd>LspStart<cr>",                           desc = "Start LSP server" },

@@ -21,7 +21,7 @@ return {
             return {
                 cmake_command = "cmake",
                 ctest_command = "ctest",
-                cmake_use_preset = false,
+                cmake_use_preset = true,
                 cmake_generate_on_save = true,
                 cmake_generate_options = {
                     "-DCMAKE_TOOLCHAIN_FILE=" .. cmake_toolchainfile_path,
@@ -32,7 +32,7 @@ return {
                 cmake_build_type = "RelWithDebInfo",
                 cmake_virtual_text_support = true,
                 build_args = {
-                    "-j8",
+                    "-j32",
                 },
                 cmake_kits_path = cmake_tools_kits_path
             }

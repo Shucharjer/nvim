@@ -42,4 +42,8 @@ return {
             })
         end
     },
+    {
+        "paulburgess1357/nvim-mcp",
+        lazy = false
+    }
 }
